@@ -43,7 +43,7 @@ test("internal management only; added profile allowed and removed profile blocke
 
 test("removal during an in-flight video query cannot reuse old allowlist", async () => {
   const h = harness();
-  await h.send({ type: "GET_CONFIG" });
+  await h.send({ type: "ADD_CREATOR", input: "383400717", name: "Test creator" });
   let release;
   const started = new Promise(resolve => {
     h.context.fetch = async () => { resolve(); await new Promise(r => { release = r; }); return { ok: true, json: async () => ({ code: 0, data: { owner: { mid: 383400717 } } }) }; };
@@ -54,6 +54,15 @@ test("removal during an in-flight video query cannot reuse old allowlist", async
   h.context.fetch = async () => ({ ok: true, json: async () => ({ code: 0, data: { owner: { mid: 383400717 } } }) });
   release();
   assert.equal((await pending).allowed, false);
+});
+
+test("new users have an empty list and no implicit profile or video allowances", async () => {
+  const h = harness();
+  assert.equal((await h.send({ type: "GET_CONFIG" })).config.creators.length, 0);
+  assert.equal((await h.send({ type: "CHECK_PAGE", url: "https://space.bilibili.com/383400717" })).allowed, false);
+  assert.equal((await h.send({ type: "CHECK_VIDEO", bvid: "BV1th411z7sn" })).allowed, false);
+  await h.send({ type: "ADD_CREATOR", input: "383400717", name: "Test creator" });
+  assert.equal((await h.send({ type: "CHECK_VIDEO", bvid: "BV1th411z7sn" })).allowed, true);
 });
 
 test("invalid config and network failures never allow a page", async () => {

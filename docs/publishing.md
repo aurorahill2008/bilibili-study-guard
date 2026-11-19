@@ -22,10 +22,10 @@ Git 历史包含提交者姓名与邮箱，推送会同时上传这些历史元�
 本地 `releases/` 目录被 Git 忽略，安装包应作为 GitHub Release 附件上传，而不是提交进源码。
 
 1. 在仓库页进入 Releases → Draft a new release。
-2. 标签填写 `v1.2.0`，目标选择 `main`，标题填写 `v1.2.0 — 可编辑 UP 主学习名单`。
+2. 标签填写 `v1.2.1`，目标选择 `main`，标题填写 `v1.2.1 — 空白起步，自定义学习名单`。
 3. 把 `CHANGELOG.md` 中本版本的条目复制到发布说明。
 4. 在完成 Edge、Chrome 手动验收前勾选 Pre-release，保留“浏览器验收待完成”的说明。
-5. 上传 `releases/bilibili-study-guard-v1.2.0.zip` 后发布。
+5. 上传 `releases/bilibili-study-guard-v1.2.1.zip` 后发布。新安装不预置 UP 主，已有用户升级保留本地名单。
 
 用户下载 ZIP 后必须先解压，再在扩展页“加载解压缩的扩展”中选择含 `manifest.json` 的目录。浏览器不能直接把 ZIP 当作已上架扩展安装。
 

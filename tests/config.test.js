@@ -17,14 +17,27 @@ test("UID and exact personal space links only", () => {
   for (const value of ["0", "-1", "1e3", "00123", "", "https://space.bilibili.com.evil.com/123", "https://evil.com/123", "javascript:123", "https://u@space.bilibili.com/123", "https://space.bilibili.com/123abc"]) assert.equal(parseCreatorId(value), null);
 });
 
-test("first upgrade persists defaults, reload keeps edits and intentional empty list", async () => {
+test("fresh install starts empty, reload keeps edits and intentional empty list", async () => {
   const storage = memory();
   const store = createStore(storage, creators);
-  assert.equal((await store.read()).creators.length, 3);
-  for (const creator of creators) await store.remove(creator.id);
+  assert.equal((await store.read()).creators.length, 0);
+  await store.add("456", "Test creator");
+  await store.remove("456");
   assert.deepEqual((await createStore(storage, creators).read()).creators, []);
   await store.add("https://space.bilibili.com/123", '<script>alert("x")</script> & 名称');
   assert.equal((await createStore(storage, creators).read()).creators[0].name, '<script>alert("x")</script> & 名称');
+});
+
+test("upgrading preserves an existing personal list despite empty shipped defaults", async () => {
+  const saved = { version: 1, creators: [
+    { id: "383400717", name: "江协科技" },
+    { id: "14871346", name: "硬件茶谈" },
+    { id: "700855596", name: "穗穗西语" }
+  ] };
+  const storage = memory({ creatorConfig: saved });
+  const store = createStore(storage, creators);
+  assert.deepEqual(await store.read(), saved);
+  assert.deepEqual(await createStore(storage, creators).read(), saved);
 });
 
 test("concurrent changes serialize, duplicate and invalid changes reject", async () => {

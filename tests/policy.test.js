@@ -4,11 +4,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const policy = require("../policy.js");
 
-test("contains exactly the three approved creators", () => {
-  assert.deepEqual(
-    policy.creators.map((creator) => creator.id),
-    ["383400717", "14871346", "700855596"]
-  );
+test("ships with no preset creators", () => {
+  assert.deepEqual(policy.creators, []);
 });
 
 test("validates BVIDs strictly", () => {
@@ -19,7 +16,7 @@ test("validates BVIDs strictly", () => {
 
 test("allows approved profiles and rejects other profiles", () => {
   assert.deepEqual(
-    policy.classifyBilibiliUrl("https://space.bilibili.com/383400717/upload/video"),
+    policy.classifyBilibiliUrl("https://space.bilibili.com/383400717/upload/video", [{ id: "383400717", name: "Test creator" }]),
     { kind: "allowed-profile", creatorId: "383400717" }
   );
   assert.deepEqual(

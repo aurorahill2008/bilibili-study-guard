@@ -112,6 +112,34 @@ h1 {
   text-align: center;
 }
 
+body { padding: 32px 0; }
+.shell { width: min(1060px, calc(100% - 40px)); }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+h2 { margin: 0; font-size: 20px; }
+#count, .hint { color: #697487; font-size: 14px; line-height: 1.7; }
+.creators { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.creator-card { border: 1px solid #dfe7f1; border-radius: 20px; overflow: hidden; background: white; }
+.creator { border: 0; border-radius: 0; overflow-wrap: anywhere; }
+.creator:hover, .creator:focus-visible { transform: none; box-shadow: inset 0 0 0 2px #8bb7ee; }
+.card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 18px; border-top: 1px solid #e8edf5; font-size: 13px; }
+.card-actions > span { width: 100%; color: #697487; }
+button { border: 1px solid #cdd9e9; border-radius: 10px; padding: 10px 14px; color: #285e9f; background: white; cursor: pointer; font: inherit; }
+button:hover { background: #edf4fd; }
+button:focus-visible, input:focus-visible { outline: 3px solid #8bb7ee; outline-offset: 3px; }
+button.remove { color: #9b3f36; font-size: 13px; padding: 6px 12px; }
+button:disabled { opacity: .55; cursor: wait; }
+.management { margin-top: 32px; padding-top: 28px; border-top: 1px solid #dfe7f1; }
+form { display: grid; grid-template-columns: 1.7fr 1fr auto; gap: 14px; align-items: end; }
+label { display: grid; gap: 8px; font-size: 14px; color: #47556b; }
+input { width: 100%; min-width: 0; border: 1px solid #cdd9e9; border-radius: 10px; background: #fff; padding: 12px; font: inherit; color: #172033; }
+#add-button { padding: 12px 18px; background: #326dc1; border-color: #326dc1; color: white; font-size: 14px; }
+#feedback { min-height: 24px; margin: 14px 0 0; font-size: 14px; line-height: 1.7; }
+.error { color: #9b3f36; }
+.success { color: #267247; }
+.empty { padding: 24px; border: 1px dashed #b9cee8; border-radius: 16px; color: #697487; line-height: 1.8; }
+[hidden] { display: none !important; }
+@media (max-width: 900px) { form { grid-template-columns: 1fr; } }
+
 @media (max-width: 720px) {
   .shell {
     padding: 34px 24px;

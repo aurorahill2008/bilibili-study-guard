@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Bilibili Study Guard",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A fail-closed study guard for Bilibili and selected entertainment sites.",
   "permissions": [
     "declarativeNetRequest",
-    "webNavigation"
+    "webNavigation",
+    "storage"
   ],
   "host_permissions": [
     "https://api.bilibili.com/*",
@@ -28,6 +29,9 @@
   },
   "background": {
     "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开 B 站学习主页"
   },
   "content_scripts": [
     {

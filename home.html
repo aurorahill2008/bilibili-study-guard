@@ -10,29 +10,25 @@
     <main class="shell">
       <p class="eyebrow">BILIBILI STUDY GUARD</p>
       <h1>选择今天要学习的内容</h1>
-      <p id="status" class="status">这里只保留三个学习账号，其他 B 站页面和视频会被拦截。</p>
+      <p id="status" class="status">让每次打开 B 站，都从你选择的学习内容开始。</p>
 
-      <section class="creators" aria-label="允许访问的 B 站账号">
-        <a class="creator" href="https://space.bilibili.com/383400717/upload/video">
-          <span class="badge">硬件</span>
-          <strong>江协科技</strong>
-          <small>单片机、嵌入式与电子技术</small>
-        </a>
+      <div class="section-heading"><h2>我的学习名单</h2><span id="count"></span></div>
+      <section id="creators" class="creators" aria-label="允许访问的 B 站账号"></section>
+      <p id="empty" class="empty" hidden>名单还是空的。添加一位 UP 主，开始今天的学习。当前所有 B 站视频和空间均被拦截。</p>
 
-        <a class="creator" href="https://space.bilibili.com/14871346/upload/video">
-          <span class="badge">电脑</span>
-          <strong>硬件茶谈</strong>
-          <small>电脑硬件原理与装机知识</small>
-        </a>
-
-        <a class="creator" href="https://space.bilibili.com/700855596/upload/video">
-          <span class="badge">西语</span>
-          <strong>穗穗西语</strong>
-          <small>西班牙语课程与日常表达</small>
-        </a>
+      <section class="management" aria-labelledby="add-title">
+        <h2 id="add-title">添加 UP 主</h2>
+        <p class="hint">从 UP 主个人空间复制链接，或直接输入 UID。名称仅用于显示。</p>
+        <form id="add-form">
+          <label>UID 或个人空间链接<input id="creator-input" name="creator" required autocomplete="off" placeholder="例如 383400717 或 https://space.bilibili.com/383400717"></label>
+          <label>显示名称<input id="creator-name" name="name" required maxlength="80" autocomplete="off" placeholder="例如 江协科技"></label>
+          <button id="add-button" type="submit">添加到名单</button>
+        </form>
+        <p id="feedback" role="status" aria-live="polite"></p>
+        <button id="retry" type="button" hidden>重新读取名单</button>
       </section>
 
-      <p class="footnote">视频作者无法确认时会默认拦截，以避免漏放。</p>
+      <p class="footnote">修改自动保存并立即生效 · 此浏览器独立保存名单<br>视频作者或配置无法确认时默认拦截。</p>
     </main>
     <script src="home.js"></script>
   </body>

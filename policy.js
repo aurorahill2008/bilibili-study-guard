@@ -14,20 +14,19 @@
     Object.freeze({ id: "700855596", name: "穗穗西语", topic: "西班牙语课程与日常表达" })
   ]);
 
-  const allowedCreatorIds = new Set(creators.map((creator) => creator.id));
   const bvidPattern = /^BV[0-9A-Za-z]{10}$/;
   const videoPathPattern = /^\/video\/(BV[0-9A-Za-z]{10})(?:[/?]|$)/i;
   const videoHosts = new Set(["bilibili.com", "www.bilibili.com", "m.bilibili.com"]);
 
-  function isAllowedCreatorId(value) {
-    return allowedCreatorIds.has(String(value ?? ""));
+  function isAllowedCreatorId(value, list = creators) {
+    return list.some((creator) => creator.id === String(value ?? ""));
   }
 
   function isValidBvid(value) {
     return bvidPattern.test(String(value ?? ""));
   }
 
-  function classifyBilibiliUrl(rawUrl) {
+  function classifyBilibiliUrl(rawUrl, list = creators) {
     let url;
     try {
       url = new URL(rawUrl);
@@ -40,7 +39,7 @@
     if (hostname === "space.bilibili.com") {
       const match = url.pathname.match(/^\/(\d+)(?:\/|$)/);
       const creatorId = match?.[1] ?? null;
-      return creatorId && isAllowedCreatorId(creatorId)
+      return creatorId && isAllowedCreatorId(creatorId, list)
         ? { kind: "allowed-profile", creatorId }
         : { kind: "blocked", reason: "profile-not-allowed", creatorId };
     }

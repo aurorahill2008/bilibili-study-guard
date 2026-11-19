@@ -1,7 +1,6 @@
 "use strict";
 
 (() => {
-  const { classifyBilibiliUrl } = BilibiliStudyPolicy;
   const BLOCK_STYLE_ID = "bilibili-study-guard-pending";
   const STUDY_HOME_URL = chrome.runtime.getURL("home.html");
 
@@ -28,9 +27,9 @@
     window.location.replace(destination.href);
   }
 
-  function requestVideoCheck(bvid) {
+  function requestPageCheck(url) {
     return new Promise((resolve) => {
-      chrome.runtime.sendMessage({ type: "CHECK_VIDEO", bvid }, (response) => {
+      chrome.runtime.sendMessage({ type: "CHECK_PAGE", url }, (response) => {
         if (chrome.runtime.lastError || !response) {
           resolve({
             allowed: false,
@@ -50,30 +49,18 @@
     hidePage();
 
     const currentUrl = window.location.href;
-    const route = classifyBilibiliUrl(currentUrl);
+    const result = await requestPageCheck(currentUrl);
 
-    if (route.kind === "allowed-profile") {
+    if (epoch !== checkEpoch || window.location.href !== currentUrl) {
+      return;
+    }
+
+    if (result.allowed) {
       revealPage();
       return;
     }
 
-    if (route.kind === "video") {
-      const result = await requestVideoCheck(route.bvid);
-
-      if (epoch !== checkEpoch || window.location.href !== currentUrl) {
-        return;
-      }
-
-      if (result.allowed) {
-        revealPage();
-        return;
-      }
-
-      goToStudyHome(result.reason || "video-not-allowed");
-      return;
-    }
-
-    goToStudyHome(route.reason || "page-not-allowed");
+    goToStudyHome(result.reason || "video-not-allowed");
   }
 
   hidePage();

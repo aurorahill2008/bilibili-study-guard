@@ -1,0 +1,146 @@
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  color: #172033;
+  background: #dfe8f3;
+  font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  padding: 14mm 16mm 12mm;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(89, 189, 255, .16), transparent 32%),
+    #f8fbff;
+  page-break-after: always;
+}
+
+.page:last-child { page-break-after: auto; }
+
+.eyebrow {
+  margin: 0 0 3mm;
+  color: #2166d1;
+  font-size: 9pt;
+  font-weight: 800;
+  letter-spacing: 1.3pt;
+}
+
+h1 { margin: 0; font-size: 30pt; line-height: 1.08; letter-spacing: -1.2pt; }
+h2 { margin: 0 0 2.5mm; font-size: 14pt; }
+h3 { margin: 0 0 1.2mm; font-size: 10.5pt; }
+p { margin: 0; color: #47556e; font-size: 9.5pt; line-height: 1.65; }
+
+.hero { margin-bottom: 6mm; }
+.subtitle { margin-top: 2.5mm; font-size: 12pt; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3mm;
+  margin-bottom: 5mm;
+}
+
+.metrics div {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  padding: 3.2mm;
+  border: 1px solid #d7e3f3;
+  border-radius: 3mm;
+  background: #fff;
+}
+
+.metrics strong { color: #1768d4; font-size: 17pt; }
+.metrics span { color: #60708a; font-size: 8pt; }
+
+.card {
+  border: 1px solid #d9e4f2;
+  border-radius: 4mm;
+  background: #fff;
+  box-shadow: 0 2mm 7mm rgba(50, 73, 105, .06);
+}
+
+.problem { padding: 4mm 5mm; margin-bottom: 5mm; }
+
+.flow {
+  display: grid;
+  grid-template-columns: 1fr 7mm 1fr 7mm 1fr 7mm 1fr;
+  align-items: center;
+  margin: 3mm 0 5mm;
+}
+
+.flow div {
+  min-height: 24mm;
+  padding: 3mm;
+  border-radius: 3mm;
+  color: #fff;
+  background: linear-gradient(145deg, #1b66cf, #4893ea);
+}
+
+.flow b, .flow strong, .flow span { display: block; }
+.flow b { opacity: .7; font-size: 7.5pt; }
+.flow strong { margin: 1.5mm 0 1mm; font-size: 10pt; }
+.flow span { opacity: .88; font-size: 7.5pt; line-height: 1.4; }
+.flow i { color: #7b8da8; font-style: normal; text-align: center; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3mm;
+  margin-bottom: 5mm;
+}
+
+.features article { padding: 3.4mm; border-left: 1.2mm solid #4f8fe7; background: #eef5fd; }
+.features p { font-size: 7.8pt; line-height: 1.5; }
+
+.screens { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.screens figure { margin: 0; }
+.screens img { display: block; width: 100%; border: 1px solid #cfdced; border-radius: 3mm; }
+.screens figcaption { margin-top: 1.3mm; color: #718097; font-size: 7.5pt; text-align: center; }
+
+.section-head { margin-bottom: 6mm; }
+
+.collaboration { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 5mm; }
+.collaboration > div { padding: 4mm 5mm; border-radius: 4mm; color: #fff; }
+.collaboration .human { background: linear-gradient(145deg, #1559bd, #287de5); }
+.collaboration .ai { background: linear-gradient(145deg, #4635a7, #7058d2); }
+.collaboration h2 { color: #fff; }
+.collaboration ul { margin: 0; padding-left: 5mm; }
+.collaboration li { margin: 1.4mm 0; font-size: 8.5pt; line-height: 1.45; }
+
+.validation { padding: 4mm; margin-bottom: 4mm; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 2.2mm 2.5mm; border-bottom: 1px solid #e1e9f4; font-size: 8.2pt; text-align: left; }
+th { color: #506079; background: #eef4fb; }
+.pass { color: #07814b; font-weight: 800; }
+
+.sample-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin-bottom: 5mm; }
+.sample-grid div { padding: 2.8mm 3.5mm; border: 1px solid #dbe6f4; border-radius: 2.5mm; background: #fff; }
+.sample-grid span, .sample-grid code { display: block; }
+.sample-grid span { margin-bottom: 1mm; color: #667790; font-size: 7.5pt; }
+.sample-grid code { color: #1768d4; font-family: Consolas, monospace; font-size: 8pt; }
+.sample-grid .blocked code { color: #c23b2a; }
+
+.takeaways { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 5mm; }
+.takeaways article { padding: 4mm; border-top: 1.2mm solid #1f70db; background: #edf5ff; }
+.takeaways p { font-size: 8.5pt; }
+
+.final-note { display: flex; gap: 4mm; align-items: center; padding: 4mm 5mm; border-radius: 3mm; background: #172d4e; color: #fff; }
+.final-note strong { flex: 0 0 auto; font-size: 10pt; }
+.final-note span { opacity: .86; font-size: 8pt; line-height: 1.5; }
+
+footer { position: absolute; right: 16mm; bottom: 7mm; color: #7a8aa2; font-size: 7pt; letter-spacing: 1pt; }
+
+@media screen {
+  .page { margin: 12px auto; box-shadow: 0 8px 30px rgba(30, 50, 80, .16); }
+}

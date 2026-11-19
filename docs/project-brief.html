@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bilibili Study Guard - 项目速览</title>
+    <link rel="stylesheet" href="project-brief.css">
+  </head>
+  <body>
+    <section class="page page-one">
+      <header class="hero">
+        <p class="eyebrow">AI COLLABORATIVE ENGINEERING · MANIFEST V3</p>
+        <h1>Bilibili Study Guard</h1>
+        <p class="subtitle">保留学习内容，隔离推荐干扰的专注型浏览器扩展</p>
+      </header>
+
+      <div class="metrics">
+        <div><strong>3</strong><span>个允许账号</span></div>
+        <div><strong>5s</strong><span>作者查询超时</span></div>
+        <div><strong>2</strong><span>款浏览器部署</span></div>
+        <div><strong>0</strong><span>登录 Cookie 读取</span></div>
+      </div>
+
+      <section class="problem card">
+        <h2>问题与目标</h2>
+        <p>B 站既有高价值课程，也有强推荐娱乐内容。整站屏蔽会失去学习资源，因此项目采用“作者 UID 白名单 + 默认拒绝”：只放行江协科技、硬件茶谈和穗穗西语的视频与个人空间，其他入口统一返回本地学习主页。</p>
+      </section>
+
+      <section>
+        <h2>工作流程</h2>
+        <div class="flow">
+          <div><b>01</b><strong>导航发生</strong><span>document_start 隐藏页面</span></div>
+          <i>→</i>
+          <div><b>02</b><strong>识别页面</strong><span>个人空间或 BV 视频</span></div>
+          <i>→</i>
+          <div><b>03</b><strong>校验作者</strong><span>公开 API 查询 owner.mid</span></div>
+          <i>→</i>
+          <div><b>04</b><strong>执行策略</strong><span>命中放行，否则拦截</span></div>
+        </div>
+      </section>
+
+      <section class="features">
+        <article><h3>加载前保护</h3><p>判定完成前隐藏页面，避免未允许内容短暂闪现或播放。</p></article>
+        <article><h3>失败关闭</h3><p>超时、HTTP 错误、无作者数据和通信异常均默认拦截。</p></article>
+        <article><h3>SPA 防绕过</h3><p>监听 History State 更新，对无刷新内部跳转重新判断。</p></article>
+        <article><h3>导航层拦截</h3><p>使用 DNR 规则处理抖音、微博、小红书和常用短链。</p></article>
+      </section>
+
+      <div class="screens">
+        <figure><img src="screenshots/study-home.png" alt="学习主页"><figcaption>允许内容入口</figcaption></figure>
+        <figure><img src="screenshots/blocked-video.png" alt="视频被拦截"><figcaption>非允许作者被拦截</figcaption></figure>
+      </div>
+
+      <footer>01 · PROJECT OVERVIEW</footer>
+    </section>
+
+    <section class="page page-two">
+      <header class="section-head">
+        <p class="eyebrow">PROCESS · VALIDATION · REFLECTION</p>
+        <h1>从真实需求到可验证结果</h1>
+      </header>
+
+      <section class="collaboration">
+        <div class="human">
+          <h2>人的责任</h2>
+          <ul>
+            <li>提出实际学习场景与允许名单</li>
+            <li>确定 fail-closed 和不读取 Cookie</li>
+            <li>选择扩展独立实现，放弃双层依赖</li>
+            <li>完成 Edge、Chrome 安装与样本验收</li>
+            <li>发现重复试错并要求切换解决路径</li>
+          </ul>
+        </div>
+        <div class="ai">
+          <h2>AI 工具协助</h2>
+          <ul>
+            <li>比较策略、URL 工具和扩展方案</li>
+            <li>生成内容脚本、Service Worker 与 DNR</li>
+            <li>辅助定位安装和导航问题</li>
+            <li>重构统一策略模块并补充测试</li>
+            <li>整理技术文档与项目展示材料</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="validation card">
+        <h2>验证结果</h2>
+        <table>
+          <thead><tr><th>验证项</th><th>样本 / 范围</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td>策略单元测试</td><td>UID、BVID、URL 分类、失败关闭</td><td><span class="pass">5 / 5 PASS</span></td></tr>
+            <tr><td>静态校验</td><td>Manifest、6 条 DNR、4 个 JS 文件</td><td><span class="pass">PASS</span></td></tr>
+            <tr><td>公开 API 样本</td><td>3 个允许 BV + 1 个拒绝 BV</td><td><span class="pass">4 / 4 PASS</span></td></tr>
+            <tr><td>浏览器部署</td><td>Microsoft Edge + Google Chrome</td><td><span class="pass">PASS</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="sample-grid">
+        <div><span>江协科技</span><code>BV1th411z7sn → UID 383400717</code></div>
+        <div><span>硬件茶谈</span><code>BV1BG4y137mG → UID 14871346</code></div>
+        <div><span>穗穗西语</span><code>BV1Ck4y1w7SB → UID 700855596</code></div>
+        <div class="blocked"><span>非允许作者</span><code>BV14Pnp6hEZY → BLOCK</code></div>
+      </section>
+
+      <section class="takeaways">
+        <article>
+          <h2>工程收获</h2>
+          <p>把模糊的“少看娱乐视频”转化为可执行规则；理解 Manifest V3、异步消息、导航监听、静态请求规则和默认拒绝策略。</p>
+        </article>
+        <article>
+          <h2>诚实边界</h2>
+          <p>AI 加快了编码与文档整理，但需求边界、技术取舍、停止条件和最终验收仍由人承担。本项目不声称全部代码独立手写。</p>
+        </article>
+      </section>
+
+      <div class="final-note">
+        <strong>可复现交付</strong>
+        <span>完整源码、自动化测试、安装说明、AI 协作记录和导师问答均随项目仓库提供。</span>
+      </div>
+
+      <footer>02 · COLLABORATION & EVIDENCE</footer>
+    </section>
+  </body>
+</html>

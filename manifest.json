@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Bilibili Study Guard",
+  "version": "1.1.0",
+  "description": "A fail-closed study guard for Bilibili and selected entertainment sites.",
+  "permissions": [
+    "declarativeNetRequest",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://api.bilibili.com/*",
+    "*://*.bilibili.com/*",
+    "*://*.douyin.com/*",
+    "*://*.weibo.com/*",
+    "*://*.weibo.cn/*",
+    "*://t.cn/*",
+    "*://*.xiaohongshu.com/*",
+    "*://*.xhslink.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "blocked_social_sites",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.bilibili.com/*"
+      ],
+      "js": [
+        "policy.js",
+        "guard.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "home.html",
+        "home.css",
+        "home.js",
+        "social.html"
+      ],
+      "matches": [
+        "*://*.bilibili.com/*",
+        "*://*.douyin.com/*",
+        "*://*.weibo.com/*",
+        "*://*.weibo.cn/*",
+        "*://t.cn/*",
+        "*://*.xiaohongshu.com/*",
+        "*://*.xhslink.com/*"
+      ]
+    }
+  ]
+}

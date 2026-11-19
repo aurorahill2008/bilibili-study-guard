@@ -81,6 +81,13 @@ node scripts/verify-api.mjs
 
 这种分工强调“会定义问题、会判断方案、会验证结果”，而不是把 AI 生成代码描述成完全独立手写。
 
+## 项目展示材料
+
+- [可编辑 Word 项目速览](output/docx/bilibili-study-guard-project-brief.docx)
+- [两页 PDF 项目速览](output/pdf/bilibili-study-guard-project-brief.pdf)
+- [简历与联系导师文案](docs/resume-and-email.md)
+- [导师可能追问的问题](docs/interview-notes.md)
+
 ## 限制与改进方向
 
 - 用户仍可手动停用扩展，或换用未安装扩展的浏览器。

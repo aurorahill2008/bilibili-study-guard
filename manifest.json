@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Bilibili Study Guard",
-  "version": "1.2.0",
-  "description": "A fail-closed study guard for Bilibili and selected entertainment sites.",
+  "version": "1.2.2",
+  "description": "A fail-closed study guard with daily focus sessions for Bilibili and selected entertainment sites.",
   "permissions": [
     "declarativeNetRequest",
+    "alarms",
     "webNavigation",
     "storage"
   ],

@@ -14,6 +14,15 @@
   const bvidPattern = /^BV[0-9A-Za-z]{10}$/;
   const videoPathPattern = /^\/video\/(BV[0-9A-Za-z]{10})(?:[/?]|$)/i;
   const videoHosts = new Set(["bilibili.com", "www.bilibili.com", "m.bilibili.com"]);
+  const bilibiliDomainPattern = /(^|\.)bilibili\.com$/i;
+
+  function isBilibiliUrl(rawUrl) {
+    try {
+      return bilibiliDomainPattern.test(new URL(rawUrl).hostname);
+    } catch {
+      return false;
+    }
+  }
 
   function isAllowedCreatorId(value, list = creators) {
     return list.some((creator) => creator.id === String(value ?? ""));
@@ -55,6 +64,7 @@
     creators,
     isAllowedCreatorId,
     isValidBvid,
+    isBilibiliUrl,
     classifyBilibiliUrl
   });
 });

@@ -54,6 +54,87 @@ h1 {
   color: #9b3f36;
 }
 
+.focus-panel {
+  margin: 0 0 34px;
+  padding: 24px;
+  border: 1px solid #dfe7f1;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #f7fbff, #eef6ff);
+}
+
+.focus-badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #e6f0fc;
+  color: #2f69b1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.focus-badge.active {
+  background: #fff0e5;
+  color: #a04c1c;
+}
+
+.focus-badge.paused {
+  background: #fff7d6;
+  color: #805f00;
+}
+
+.focus-status {
+  margin: 0 0 18px;
+}
+
+.focus-form {
+  display: grid;
+  grid-template-columns: minmax(120px, auto) 1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.toggle-label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#pause-bilibili {
+  border-color: #d28b46;
+  color: #974d1f;
+  background: #fff8ef;
+}
+
+#resume-bilibili {
+  border-color: #2d8356;
+  color: #216b44;
+  background: #f1fbf5;
+}
+
+.focus-form input:disabled,
+.focus-form button:disabled {
+  cursor: not-allowed;
+}
+
+#focus-feedback {
+  min-height: 24px;
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 .creators {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -129,7 +210,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #8bb7ee; outline-
 button.remove { color: #9b3f36; font-size: 13px; padding: 6px 12px; }
 button:disabled { opacity: .55; cursor: wait; }
 .management { margin-top: 32px; padding-top: 28px; border-top: 1px solid #dfe7f1; }
-form { display: grid; grid-template-columns: 1.7fr 1fr auto; gap: 14px; align-items: end; }
+#add-form { display: grid; grid-template-columns: 1.7fr 1fr auto; gap: 14px; align-items: end; }
 label { display: grid; gap: 8px; font-size: 14px; color: #47556b; }
 input { width: 100%; min-width: 0; border: 1px solid #cdd9e9; border-radius: 10px; background: #fff; padding: 12px; font: inherit; color: #172033; }
 #add-button { padding: 12px 18px; background: #326dc1; border-color: #326dc1; color: white; font-size: 14px; }
@@ -138,7 +219,7 @@ input { width: 100%; min-width: 0; border: 1px solid #cdd9e9; border-radius: 10p
 .success { color: #267247; }
 .empty { padding: 24px; border: 1px dashed #b9cee8; border-radius: 16px; color: #697487; line-height: 1.8; }
 [hidden] { display: none !important; }
-@media (max-width: 900px) { form { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { #add-form, .focus-form { grid-template-columns: 1fr; } }
 
 @media (max-width: 720px) {
   .shell {

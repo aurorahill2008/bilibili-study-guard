@@ -1,12 +1,13 @@
 {
   "name": "bilibili-study-guard",
-  "version": "1.2.0",
+  "version": "1.2.2",
   "private": true,
-  "description": "A Manifest V3 study guard built through human-AI collaboration.",
+  "description": "A Manifest V3 study guard with daily focus sessions, built through human-AI collaboration.",
   "scripts": {
     "test": "node --test tests/*.test.js",
     "validate": "node scripts/validate.mjs",
-    "verify-api": "node scripts/verify-api.mjs"
+    "verify-api": "node scripts/verify-api.mjs",
+    "package": "python scripts/package_release.py"
   },
   "license": "MIT"
 }

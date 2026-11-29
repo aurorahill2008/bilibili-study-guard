@@ -42,3 +42,11 @@ test("fails closed for malformed URLs", () => {
     { kind: "blocked", reason: "invalid-url" }
   );
 });
+
+test("recognizes only Bilibili domains for pause bypass", () => {
+  assert.equal(policy.isBilibiliUrl("https://www.bilibili.com/video/BV1th411z7sn"), true);
+  assert.equal(policy.isBilibiliUrl("https://space.bilibili.com/123"), true);
+  assert.equal(policy.isBilibiliUrl("https://bilibili.com.evil.test/"), false);
+  assert.equal(policy.isBilibiliUrl("https://douyin.com/"), false);
+  assert.equal(policy.isBilibiliUrl("not a url"), false);
+});

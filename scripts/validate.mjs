@@ -13,6 +13,7 @@ const rules = await readJson("rules.json");
 if (manifest.manifest_version !== 3) throw new Error("Manifest must use version 3");
 if (manifest.version !== (await readJson("package.json")).version) throw new Error("Manifest version and package version differ");
 if (!manifest.permissions.includes("storage")) throw new Error("Storage permission required");
+if (!manifest.permissions.includes("alarms")) throw new Error("Alarms permission required");
 
 const scriptOrder = manifest.content_scripts?.[0]?.js ?? [];
 if (scriptOrder[0] !== "policy.js" || scriptOrder[1] !== "guard.js") {
@@ -36,7 +37,7 @@ for (const file of referencedFiles) {
   await access(path.join(root, file), constants.R_OK);
 }
 
-const JavaScriptFiles = ["policy.js", "config.js", "background.js", "guard.js", "home.js"];
+const JavaScriptFiles = ["policy.js", "config.js", "focus.js", "background.js", "guard.js", "home.js"];
 for (const file of JavaScriptFiles) {
   const result = spawnSync(process.execPath, ["--check", path.join(root, file)], {
     encoding: "utf8"

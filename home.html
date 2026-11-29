@@ -12,6 +12,25 @@
       <h1>选择今天要学习的内容</h1>
       <p id="status" class="status">让每次打开 B 站，都从你选择的学习内容开始。</p>
 
+      <section class="focus-panel" aria-labelledby="focus-title">
+        <div class="section-heading">
+          <h2 id="focus-title">专注定时</h2>
+          <span id="focus-badge" class="focus-badge">待设置</span>
+        </div>
+        <p id="focus-status" class="hint focus-status">定时默认开启，请先设置每天的专注开始和结束时间。</p>
+        <form id="focus-form" class="focus-form">
+          <label class="toggle-label"><input id="focus-enabled" type="checkbox" checked> <span>每天启用</span></label>
+          <label>开始时间<input id="focus-start" type="time" step="60"></label>
+          <label>结束时间<input id="focus-end" type="time" step="60"></label>
+          <button id="focus-save" type="submit">保存定时</button>
+        </form>
+        <p id="focus-feedback" role="status" aria-live="polite"></p>
+        <div class="focus-actions">
+          <button id="pause-bilibili" type="button" hidden>暂停 B 站 10 分钟</button>
+          <button id="resume-bilibili" type="button" hidden>立即恢复专注</button>
+        </div>
+      </section>
+
       <div class="section-heading"><h2>我的学习名单</h2><span id="count"></span></div>
       <section id="creators" class="creators" aria-label="允许访问的 B 站账号"></section>
       <p id="empty" class="empty" hidden>名单还是空的。添加一位 UP 主，开始今天的学习。当前所有 B 站视频和空间均被拦截。</p>
@@ -28,7 +47,7 @@
         <button id="retry" type="button" hidden>重新读取名单</button>
       </section>
 
-      <p class="footnote">修改自动保存并立即生效 · 此浏览器独立保存名单<br>视频作者或配置无法确认时默认拦截。</p>
+      <p class="footnote">学习名单修改自动保存 · 专注定时需点击保存 · 此浏览器独立保存<br>视频作者或配置无法确认时默认拦截。</p>
     </main>
     <script src="home.js"></script>
   </body>

@@ -5,6 +5,7 @@
   const STUDY_HOME_URL = chrome.runtime.getURL("home.html");
 
   let checkEpoch = 0;
+  let expiryTimer;
 
   function hidePage() {
     if (document.getElementById(BLOCK_STYLE_ID)) {
@@ -46,6 +47,7 @@
 
   async function evaluateCurrentPage() {
     const epoch = ++checkEpoch;
+    clearTimeout(expiryTimer);
     hidePage();
 
     const currentUrl = window.location.href;
@@ -56,6 +58,14 @@
     }
 
     if (result.allowed) {
+      if (result.reason === "paused") {
+        const remaining = result.allowUntilMs - Date.now();
+        if (!Number.isFinite(remaining) || remaining <= 0) {
+          goToStudyHome("pause-expired");
+          return;
+        }
+        expiryTimer = setTimeout(evaluateCurrentPage, remaining);
+      }
       revealPage();
       return;
     }

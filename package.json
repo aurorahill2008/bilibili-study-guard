@@ -1,6 +1,6 @@
 {
   "name": "bilibili-study-guard",
-  "version": "1.2.2",
+  "version": "1.2.1",
   "private": true,
   "description": "A Manifest V3 study guard with daily focus sessions, built through human-AI collaboration.",
   "scripts": {

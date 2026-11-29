@@ -1,6 +1,6 @@
-# 发布 v1.2.2
+# 发布 v1.2.1
 
-准备目录：`D:\Claude\work\bilibili-study-guard-release-v1.2.2`，分支 `release/v1.2.2`。
+准备目录：`D:\Claude\work\bilibili-study-guard-release-v1.2.2`，分支 `release/v1.2.2`（目录与分支名称保留，不代表发布版本）。
 桌面“校外学习”实际是指向 D 盘的目录联接。本次使用独立克隆，未改原目录或浏览器数据。
 
 ## 验证与打包
@@ -43,23 +43,23 @@ git add -- manifest.json package.json background.js policy.js focus.js guard.js 
 git diff --cached --stat
 git diff --cached --check
 git diff --cached
-git commit -m "fix: prepare v1.2.2 focus guard public release"
+git commit -m "fix: prepare v1.2.1 focus guard public release"
 ```
 
 检查暂存区只含上述文件。`releases/` 已被忽略，不把安装 ZIP 提交进源码。提交者姓名和邮箱会随提交公开。
 
 ## 推送源码
 
-2026-11-29 检查时，远端 main 与副本基线均为 ed06487，远端没有 v1.2.2 标签。推送前重新检查：
+2026-11-29 复查发现旧的 v1.2.1 标签指向早期代码，但没有对应 Release。版本已从 1.2.2 改为 1.2.1；必须经项目所有者确认后，将旧标签重新指向版本修正提交，并清理误建的 v1.2.2 标签。标签修正前不要发布。推送前检查：
 
 ```powershell
 git remote -v
 git fetch origin
 git log --oneline HEAD..origin/main
-git ls-remote --tags origin refs/tags/v1.2.2
+git ls-remote --tags origin refs/tags/v1.2.1
 ```
 
-origin 应为 `https://github.com/aymyc10086-crypto/bilibili-study-guard.git`。后两条应无输出；有新提交或同名标签则停止核对。
+origin 应为 `https://github.com/aymyc10086-crypto/bilibili-study-guard.git`。提交差异应无输出；标签输出必须与待发布提交核对，禁止直接使用指向旧代码的标签。
 
 ```powershell
 git push origin HEAD:main
@@ -71,9 +71,9 @@ git rev-parse HEAD
 ## 创建 GitHub Release
 
 1. 打开 [Releases](https://github.com/aymyc10086-crypto/bilibili-study-guard/releases)，点击 Draft a new release。
-2. 创建新标签 `v1.2.2`，Target 选择已推送的 main，核对其最新提交等于上一步输出的 HEAD。不覆盖已有标签。
-3. 标题使用 `v1.2.2 — 定时专注与暂停缓冲`，复制 CHANGELOG 中 1.2.2 的条目与验证状态作为说明。
-4. 上传 `releases/bilibili-study-guard-v1.2.2.zip`，说明先解压再加载扩展。用户应选择此附件，而非自动生成的 Source code ZIP。
+2. 确认旧标签已获批准修正，然后选择 `v1.2.1`，核对标签提交等于上一步输出的 HEAD。不要另行创建同名标签。
+3. 标题使用 `v1.2.1 — 定时专注与暂停缓冲`，复制 CHANGELOG 中 1.2.1 的条目与验证状态作为说明。
+4. 上传 `releases/bilibili-study-guard-v1.2.1.zip`，说明先解压再加载扩展。用户应选择此附件，而非自动生成的 Source code ZIP。
 5. 双浏览器验收未完成时勾选 This is a pre-release，保留“35 项测试和静态校验通过，完整浏览器验收待完成”的说明；也可先保存草稿。
 6. 核对提交、附件、说明后由本人点击发布；完成 Chrome、Edge 验收后再取消预发布标记。
 

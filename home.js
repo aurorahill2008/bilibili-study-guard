@@ -1,8 +1,9 @@
 "use strict";
 
 const reasonMessages = {
+  "youtube-blocked": "仅允许白名单频道的普通视频和直播。Shorts、非名单内容和无法核验的视频已拦截。",
   "pause-expired": "暂停时间已结束，已恢复学习守护。",
-  "social-site-blocked": "抖音、微博和小红书已关闭，继续专注今天的学习内容。",
+  "social-site-blocked": "Instagram、X、抖音、微博和小红书已关闭，继续专注今天的学习内容。",
   "author-not-allowed": "刚才的视频作者不在学习名单中，已为你返回学习主页。",
   "profile-not-allowed": "刚才的个人空间不在允许名单中，已为你返回学习主页。",
   "page-not-allowed": "B 站首页、热门、搜索、直播和番剧等入口已关闭。",
@@ -58,7 +59,7 @@ const focusErrors = {
   "schedule-locked": "专注进行中，结束后才能修改定时；当前专注时段不能暂停。",
   "pause-unavailable": "当前在专注时段或尚未设置定时，暂时不能使用暂停。",
   "pause-used": "本次非专注时段已经使用过暂停。",
-  "already-paused": "B 站已经处于暂停状态。",
+  "already-paused": "两站已经处于暂停状态。",
   "not-paused": "当前没有正在进行的暂停。",
   "not-authorized": "请从扩展自己的学习主页管理专注定时。",
   "focus-config-error": "无法读取专注定时，请尝试重新读取或重新加载扩展。",
@@ -175,9 +176,9 @@ function renderFocus(state, syncForm = true) {
   focusBadge.className = "focus-badge";
 
   if (state.paused) {
-    focusBadge.textContent = "B 站暂停中";
+    focusBadge.textContent = "两站暂停中";
     focusBadge.classList.add("paused");
-    focusStatus.textContent = `B 站暂停中，剩余 ${formatClock(state.pauseRemainingMs)}；本次非专注时段暂停次数已使用，娱乐网站仍被拦截。`;
+    focusStatus.textContent = `两站暂停中，剩余 ${formatClock(state.pauseRemainingMs)}；本次非专注时段暂停次数已使用，娱乐网站仍被拦截。`;
   } else if (state.active) {
     focusBadge.textContent = "专注中";
     focusBadge.classList.add("active");
@@ -190,7 +191,7 @@ function renderFocus(state, syncForm = true) {
     focusStatus.textContent = "定时已开启；请设置每天的专注开始和结束时间，设置后才会生效。";
   } else {
     focusBadge.textContent = "非专注时段";
-    focusStatus.textContent = `每天 ${state.start}–${state.end}；当前不在专注时段，${state.pauseUsed ? "本次非专注时段暂停次数已用完。" : "可暂停 B 站 10 分钟。"}`;
+    focusStatus.textContent = `每天 ${state.start}–${state.end}；当前不在专注时段，${state.pauseUsed ? "本次非专注时段暂停次数已用完。" : "可暂停两站 10 分钟。"}`;
   }
 
   const editable = state.editable && !busy;
@@ -208,7 +209,7 @@ function renderFocus(state, syncForm = true) {
   } else if (!state.active && state.enabled && state.configured) {
     pauseButton.hidden = false;
     pauseButton.disabled = busy || !state.canPause;
-    pauseButton.textContent = state.pauseUsed ? "本次非专注时段暂停次数已用完" : "暂停 B 站 10 分钟";
+    pauseButton.textContent = state.pauseUsed ? "本次非专注时段暂停次数已用完" : "暂停两站 10 分钟";
   }
 }
 
@@ -298,8 +299,8 @@ focusForm.addEventListener("submit", event => {
 });
 
 pauseButton.addEventListener("click", () => {
-  if (!window.confirm("暂停 B 站 10 分钟？本次非专注时段只能使用一次。")) return;
-  mutateFocus({ type: "PAUSE_BILIBILI" }, "B 站已暂停 10 分钟；抖音、微博、小红书仍会拦截。暂停结束或进入专注时段时自动恢复。");
+  if (!window.confirm("暂停两站 10 分钟？本次非专注时段只能使用一次。")) return;
+  mutateFocus({ type: "PAUSE_BILIBILI" }, "两站已暂停 10 分钟；Instagram、X、抖音、微博、小红书仍会拦截。暂停结束或进入专注时段时自动恢复。");
 });
 
 resumeButton.addEventListener("click", () => {

@@ -9,7 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent.parent
 FILES = (
     "manifest.json", "background.js", "policy.js", "config.js", "focus.js",
-    "guard.js", "home.html", "home.css", "home.js", "social.html", "rules.json",
+    "player-id.js", "youtube.js", "youtube-guard.js", "channels.js", "guard.js", "home.html", "home.css", "home.js", "social.html", "rules.json",
 )
 
 

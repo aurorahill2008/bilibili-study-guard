@@ -210,16 +210,16 @@ button:focus-visible, input:focus-visible { outline: 3px solid #8bb7ee; outline-
 button.remove { color: #9b3f36; font-size: 13px; padding: 6px 12px; }
 button:disabled { opacity: .55; cursor: wait; }
 .management { margin-top: 32px; padding-top: 28px; border-top: 1px solid #dfe7f1; }
-#add-form { display: grid; grid-template-columns: 1.7fr 1fr auto; gap: 14px; align-items: end; }
+#channel-form, #add-form { display: grid; grid-template-columns: 1.7fr 1fr auto; gap: 14px; align-items: end; }
 label { display: grid; gap: 8px; font-size: 14px; color: #47556b; }
 input { width: 100%; min-width: 0; border: 1px solid #cdd9e9; border-radius: 10px; background: #fff; padding: 12px; font: inherit; color: #172033; }
-#add-button { padding: 12px 18px; background: #326dc1; border-color: #326dc1; color: white; font-size: 14px; }
+#channel-add, #add-button { padding: 12px 18px; background: #326dc1; border-color: #326dc1; color: white; font-size: 14px; }
 #feedback { min-height: 24px; margin: 14px 0 0; font-size: 14px; line-height: 1.7; }
 .error { color: #9b3f36; }
 .success { color: #267247; }
 .empty { padding: 24px; border: 1px dashed #b9cee8; border-radius: 16px; color: #697487; line-height: 1.8; }
 [hidden] { display: none !important; }
-@media (max-width: 900px) { #add-form, .focus-form { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { #channel-form, #add-form, .focus-form { grid-template-columns: 1fr; } }
 
 @media (max-width: 720px) {
   .shell {
@@ -234,3 +234,6 @@ input { width: 100%; min-width: 0; border: 1px solid #cdd9e9; border-radius: 10p
     min-height: 150px;
   }
 }
+
+#channels { margin: 18px 0; overflow-wrap: anywhere; }
+#channel-feedback { color: #285e9f; }

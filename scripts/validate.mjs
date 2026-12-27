@@ -22,13 +22,13 @@ if (scriptOrder[0] !== "policy.js" || scriptOrder[1] !== "guard.js") {
 
 const ids = rules.map((rule) => rule.id);
 if (new Set(ids).size !== ids.length) throw new Error("DNR rule IDs must be unique");
-if (rules.some((rule) => rule.condition?.resourceTypes?.[0] !== "main_frame")) {
-  throw new Error("Social blocking rules must target main-frame navigation only");
+if (rules.some((rule) => !["main_frame", "sub_frame"].includes(rule.condition?.resourceTypes?.[0]))) {
+  throw new Error("Social blocking rules must target frame navigation");
 }
 
 const referencedFiles = new Set([
   manifest.background.service_worker,
-  ...scriptOrder,
+  ...manifest.content_scripts.flatMap(item => item.js),
   ...manifest.declarative_net_request.rule_resources.map((item) => item.path),
   ...manifest.web_accessible_resources.flatMap((item) => item.resources)
 ]);
@@ -37,7 +37,7 @@ for (const file of referencedFiles) {
   await access(path.join(root, file), constants.R_OK);
 }
 
-const JavaScriptFiles = ["policy.js", "config.js", "focus.js", "background.js", "guard.js", "home.js"];
+const JavaScriptFiles = ["policy.js", "config.js", "focus.js", "background.js", "guard.js", "home.js", "player-id.js", "youtube.js", "youtube-guard.js", "channels.js"];
 for (const file of JavaScriptFiles) {
   const result = spawnSync(process.execPath, ["--check", path.join(root, file)], {
     encoding: "utf8"

@@ -10,7 +10,9 @@
     },
     "condition": {
       "urlFilter": "||douyin.com^",
-      "resourceTypes": ["main_frame"]
+      "resourceTypes": [
+        "main_frame"
+      ]
     }
   },
   {
@@ -24,7 +26,9 @@
     },
     "condition": {
       "urlFilter": "||weibo.com^",
-      "resourceTypes": ["main_frame"]
+      "resourceTypes": [
+        "main_frame"
+      ]
     }
   },
   {
@@ -38,7 +42,9 @@
     },
     "condition": {
       "urlFilter": "||weibo.cn^",
-      "resourceTypes": ["main_frame"]
+      "resourceTypes": [
+        "main_frame"
+      ]
     }
   },
   {
@@ -52,7 +58,9 @@
     },
     "condition": {
       "urlFilter": "||t.cn^",
-      "resourceTypes": ["main_frame"]
+      "resourceTypes": [
+        "main_frame"
+      ]
     }
   },
   {
@@ -66,7 +74,9 @@
     },
     "condition": {
       "urlFilter": "||xiaohongshu.com^",
-      "resourceTypes": ["main_frame"]
+      "resourceTypes": [
+        "main_frame"
+      ]
     }
   },
   {
@@ -80,7 +90,114 @@
     },
     "condition": {
       "urlFilter": "||xhslink.com^",
-      "resourceTypes": ["main_frame"]
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/social.html"
+      }
+    },
+    "condition": {
+      "urlFilter": "||instagram.com^",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/social.html"
+      }
+    },
+    "condition": {
+      "urlFilter": "||instagr.am^",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/social.html"
+      }
+    },
+    "condition": {
+      "urlFilter": "||x.com^",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/social.html"
+      }
+    },
+    "condition": {
+      "urlFilter": "||twitter.com^",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/social.html"
+      }
+    },
+    "condition": {
+      "urlFilter": "||t.co^",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "douyin.com",
+        "weibo.com",
+        "weibo.cn",
+        "t.cn",
+        "xiaohongshu.com",
+        "xhslink.com",
+        "instagram.com",
+        "instagr.am",
+        "x.com",
+        "twitter.com",
+        "t.co"
+      ],
+      "resourceTypes": [
+        "sub_frame"
+      ]
     }
   }
 ]

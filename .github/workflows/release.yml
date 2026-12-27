@@ -1,0 +1,23 @@
+name: Publish verified extension
+on:
+  push:
+    tags: ['v1.2.3']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/package_release.py
+      - name: Publish ZIP and notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed -n '/^## 1.2.3$/,/^## 1.2.1/{ /^##/!p; }' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" "releases/bilibili-study-guard-$GITHUB_REF_NAME.zip" --verify-tag --title "Bilibili Study Guard $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"

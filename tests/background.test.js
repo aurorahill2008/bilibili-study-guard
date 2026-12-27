@@ -195,3 +195,36 @@ test("saving and toggling schedules cannot refund a pause", async () => {
   await h.send(message);
   assert.equal((await h.send({ type: "PAUSE_BILIBILI" })).reason, "pause-used");
 });
+test("YouTube channel management is private and separate from Bilibili", async () => {
+  const h = harness();
+  const id = "UC" + "a".repeat(22);
+  const add = { type: "ADD_CHANNEL", input: id };
+  const check = url => h.send({ type: "CHECK_YOUTUBE", url });
+  const profile = "https://www.youtube.com/channel/" + id + "/videos";
+  assert.equal((await h.send(add, "https://youtube.com/")).ok, false);
+  assert.equal((await check(profile)).allowed, false);
+  assert.equal((await h.send(add)).ok, true);
+  assert.equal((await h.send(add)).reason, "creator-exists");
+  assert.equal((await check(profile)).allowed, true);
+  assert.equal((await check(profile.replace("/videos", "/shorts"))).allowed, false);
+  assert.equal((await h.send({ type: "GET_CONFIG" })).config.creators.length, 0);
+  await h.send({ type: "REMOVE_CHANNEL", id });
+  assert.equal((await check(profile)).allowed, false);
+});
+
+test("YouTube and Bilibili share one pause and resume", async () => {
+  const h = harness();
+  const clock = offset => {
+    const time = new Date(Date.now() + offset * 60000);
+    return [time.getHours(), time.getMinutes()].map(x => String(x).padStart(2, "0")).join(":");
+  };
+  await h.send({ type: "SET_FOCUS_SCHEDULE", enabled: true, start: clock(30), end: clock(60) });
+  const yt = { type: "CHECK_YOUTUBE", url: "https://www.youtube.com/" };
+  await h.send({ type: "PAUSE_BILIBILI" });
+  const a = await h.send(yt);
+  assert.equal(a.allowed, true);
+  assert.equal(a.allowUntilMs, (await h.send({ type: "CHECK_PAGE", url: "https://www.bilibili.com/" })).allowUntilMs);
+  assert.equal((await h.send({ ...yt, url: yt.url + "shorts/abcdefghijk" })).allowed, false);
+  await h.send({ type: "RESUME_BILIBILI" });
+  assert.equal((await h.send(yt)).allowed, false);
+});

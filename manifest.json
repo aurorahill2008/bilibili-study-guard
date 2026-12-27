@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Bilibili Study Guard",
-  "version": "1.2.1",
-  "description": "A fail-closed study guard with daily focus sessions for Bilibili and selected entertainment sites.",
+  "version": "1.2.3",
+  "description": "B 站与 YouTube 学习白名单、共享专注定时和社交网站拦截。",
   "permissions": [
     "declarativeNetRequest",
     "alarms",
@@ -17,7 +17,15 @@
     "*://*.weibo.cn/*",
     "*://t.cn/*",
     "*://*.xiaohongshu.com/*",
-    "*://*.xhslink.com/*"
+    "*://*.xhslink.com/*",
+    "*://*.youtube.com/*",
+    "*://*.youtube-nocookie.com/*",
+    "*://*.youtu.be/*",
+    "*://*.instagram.com/*",
+    "*://*.instagr.am/*",
+    "*://*.x.com/*",
+    "*://*.twitter.com/*",
+    "*://*.t.co/*"
   ],
   "declarative_net_request": {
     "rule_resources": [
@@ -32,7 +40,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "打开 B 站学习主页"
+    "default_title": "打开学习主页"
   },
   "content_scripts": [
     {
@@ -45,6 +53,31 @@
       ],
       "run_at": "document_start",
       "all_frames": false
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.youtube-nocookie.com/*",
+        "*://*.youtu.be/*"
+      ],
+      "js": [
+        "youtube-guard.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.youtube-nocookie.com/*",
+        "*://*.youtu.be/*"
+      ],
+      "js": [
+        "player-id.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
     }
   ],
   "web_accessible_resources": [
@@ -62,7 +95,15 @@
         "*://*.weibo.cn/*",
         "*://t.cn/*",
         "*://*.xiaohongshu.com/*",
-        "*://*.xhslink.com/*"
+        "*://*.xhslink.com/*",
+        "*://*.youtube.com/*",
+        "*://*.youtube-nocookie.com/*",
+        "*://*.youtu.be/*",
+        "*://*.instagram.com/*",
+        "*://*.instagr.am/*",
+        "*://*.x.com/*",
+        "*://*.twitter.com/*",
+        "*://*.t.co/*"
       ]
     }
   ]

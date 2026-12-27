@@ -1,6 +1,6 @@
 "use strict";
 
-importScripts("policy.js", "config.js", "focus.js");
+importScripts("policy.js", "config.js", "focus.js", "youtube.js");
 
 const { creators, isAllowedCreatorId, isValidBvid, isBilibiliUrl, classifyBilibiliUrl } = BilibiliStudyPolicy;
 const { CONFIG_KEY, createStore } = BilibiliStudyConfig;
@@ -149,9 +149,7 @@ async function focusResponse() {
 
 async function broadcastRecheck() {
   try {
-    const tabs = await chrome.tabs.query({
-      url: ["*://*.bilibili.com/*", "*://bilibili.com/*", chrome.runtime.getURL("home.html") + "*"]
-    });
+    const tabs = await chrome.tabs.query({});
     for (const tab of tabs) {
       chrome.tabs.sendMessage(tab.id, { type: "RECHECK" }).catch(() => {});
     }
@@ -183,7 +181,30 @@ async function syncFocusAlarm() {
   }
 }
 
+const CHANNELS = "youtubeChannels";
+let channelQueue = Promise.resolve();
+async function channels() {
+  await storageReady;
+  const items = (await chrome.storage.local.get(CHANNELS))[CHANNELS] ?? [];
+  if (!Array.isArray(items)) throw Error("config-error");
+  return items;
+}
+
+async function manageChannels(message) {
+  const entry = message.type === "ADD_CHANNEL" ? await YouTubePolicy.parseInput(message.input) : null;
+  let items = await channels();
+  if (entry) {
+    if (items.some(item => item.id === entry.id)) throw Error("creator-exists");
+    items.push({ ...entry, name: message.name?.trim().slice(0, 80) || entry.name });
+  } else if (message.type === "REMOVE_CHANNEL") {
+    items = items.filter(item => item.id !== message.id);
+  }
+  if (message.type !== "GET_CHANNELS") await chrome.storage.local.set({ [CHANNELS]: items });
+  return { ok: true, items };
+}
+
 const homeMessageTypes = new Set([
+  "GET_CHANNELS", "ADD_CHANNEL", "REMOVE_CHANNEL",
   "GET_CONFIG",
   "ADD_CREATOR",
   "REMOVE_CREATOR",
@@ -192,7 +213,7 @@ const homeMessageTypes = new Set([
   "PAUSE_BILIBILI",
   "RESUME_BILIBILI"
 ]);
-const allMessageTypes = new Set([...homeMessageTypes, "CHECK_VIDEO", "CHECK_PAGE"]);
+const allMessageTypes = new Set([...homeMessageTypes, "CHECK_VIDEO", "CHECK_PAGE", "CHECK_YOUTUBE"]);
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   const type = message?.type;
@@ -202,6 +223,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       if (!isHomeSender(sender)) return { ok: false, reason: "not-authorized" };
       await storageReady;
 
+      if (type.endsWith("_CHANNEL") || type === "GET_CHANNELS") {
+        const task = channelQueue.then(() => manageChannels(message));
+        channelQueue = task.catch(() => {});
+        return task;
+      }
       if (type === "GET_CONFIG") {
         return { ok: true, config: await store.read() };
       }
@@ -237,7 +263,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     // Retry if a settings change overlaps a lookup, including pause changes.
     for (let attempt = 0; attempt < 3; attempt++) {
       const generation = stateGeneration;
-      const result = type === "CHECK_VIDEO" ? await checkVideo(String(message.bvid || "")) : await checkPage(String(message.url || ""));
+      const result = type === "CHECK_YOUTUBE"
+        ? await YouTubePolicy.check(message.url, (await readFocusViewSafe())?.pauseUntil, await channels(), sender.frameId > 0)
+        : type === "CHECK_VIDEO" ? await checkVideo(String(message.bvid || "")) : await checkPage(String(message.url || ""));
       if (generation === stateGeneration) {
         if (result.reason === "paused" && Date.now() >= result.allowUntilMs) continue;
         return result;
@@ -266,7 +294,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
-  const configChanged = Boolean(changes[CONFIG_KEY]);
+  const configChanged = Boolean(changes[CONFIG_KEY] || changes[CHANNELS]);
   const focusChanged = Boolean(changes[SCHEDULE_KEY] || changes[PAUSE_KEY]);
   if (!configChanged && !focusChanged) return;
   stateGeneration++;

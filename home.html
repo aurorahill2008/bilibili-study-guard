@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>B 站学习主页</title>
+    <title>学习主页</title>
     <link rel="stylesheet" href="home.css">
   </head>
   <body>
     <main class="shell">
       <p class="eyebrow">BILIBILI STUDY GUARD</p>
       <h1>选择今天要学习的内容</h1>
-      <p id="status" class="status">让每次打开 B 站，都从你选择的学习内容开始。</p>
+      <p id="status" class="status">让每次打开 B 站或 YouTube，都从你选择的学习内容开始。</p>
 
       <section class="focus-panel" aria-labelledby="focus-title">
         <div class="section-heading">
-          <h2 id="focus-title">专注定时</h2>
+          <h2 id="focus-title">专注定时 · B 站与 YouTube 共用</h2>
           <span id="focus-badge" class="focus-badge">待设置</span>
         </div>
         <p id="focus-status" class="hint focus-status">定时默认开启，请先设置每天的专注开始和结束时间。</p>
@@ -26,12 +26,12 @@
         </form>
         <p id="focus-feedback" role="status" aria-live="polite"></p>
         <div class="focus-actions">
-          <button id="pause-bilibili" type="button" hidden>暂停 B 站 10 分钟</button>
+          <button id="pause-bilibili" type="button" hidden>暂停两站 10 分钟</button>
           <button id="resume-bilibili" type="button" hidden>立即恢复专注</button>
         </div>
       </section>
 
-      <div class="section-heading"><h2>我的学习名单</h2><span id="count"></span></div>
+      <div class="section-heading"><h2>B 站学习名单</h2><span id="count"></span></div>
       <section id="creators" class="creators" aria-label="允许访问的 B 站账号"></section>
       <p id="empty" class="empty" hidden>名单还是空的。添加一位 UP 主，开始今天的学习。当前所有 B 站视频和空间均被拦截。</p>
 
@@ -47,8 +47,21 @@
         <button id="retry" type="button" hidden>重新读取名单</button>
       </section>
 
+      <section class="management" aria-labelledby="channel-title">
+        <h2 id="channel-title">YouTube 频道白名单</h2>
+        <p class="hint">仅放行名单内频道的普通视频、直播和嵌入视频。Shorts 禁止访问。</p>
+        <div id="channels" class="creators"></div>
+        <form id="channel-form">
+          <label>频道链接、@账号或频道 ID<input name="channel" placeholder="@频道账号 或 UC 开头的 ID" required autocomplete="off"></label>
+          <label>显示名称（可选）<input name="label" maxlength="80" autocomplete="off"></label>
+          <button id="channel-add" type="submit">添加频道</button>
+        </form>
+        <p id="channel-feedback" role="status"></p>
+      </section>
+
       <p class="footnote">学习名单修改自动保存 · 专注定时需点击保存 · 此浏览器独立保存<br>视频作者或配置无法确认时默认拦截。</p>
     </main>
     <script src="home.js"></script>
+    <script src="channels.js"></script>
   </body>
 </html>
